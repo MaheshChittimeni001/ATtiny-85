@@ -1,0 +1,25 @@
+ATTiny85 HID Project Build Instructions
+
+1. Download Arduino IDE: https://arduino.cc
+2. Install ATTiny cores:
+   - File > Preferences > Additional Boards Manager URLs: http://drazzy.com/package_drazzy.com_index.json
+   - Tools > Board > Boards Manager > Search 'ATTiny', install SpenceKonde/ATTinyCore
+3. V-USB: Included in core or download: https://github.com/SpenceKonde/ATTinyCore (has V-USB examples)
+4. Open HIDBeacon/HIDBeacon.ino
+5. Edit payload IP/port to your attacker LAN IP (e.g., 192.168.1.100:4444)
+6. Tools:
+   - Board: ATtiny25/45/85
+   - Chip: ATtiny85
+   - Clock: 16.5 MHz internal (PLL)
+   - Programmer: USBasp or Arduino as ISP
+7. Burn Bootloader (sets fuses).
+8. Upload Sketch.
+9. Unplug ISP, plug USB to victim PC.
+
+Test:
+- Attacker: attacker_listener.bat
+- Victim: Focus PowerShell/Notepad, plug device.
+
+Notes:
+- Full V-USB headers may need manual copy if error.
+- Payload types hidden PS reverse shell.
